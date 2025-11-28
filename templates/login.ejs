@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="/static/colores.css"> 
+    <style>
+        body {
+            background-color: #2f2f2f;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: #3f3f3f;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            border-top: 5px solid #03ff9e;
+        }
+        h1 {
+            color: #03ff9e;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .form-control {
+            background-color: #4f4f4f;
+            border: 1px solid #666;
+            color: #fff;
+        }
+        .form-control:focus {
+            background-color: #5a5a5a;
+            border-color: #03ff9e;
+            box-shadow: 0 0 0 0.25rem rgba(3, 255, 158, 0.25);
+        }
+        .btn-success {
+            background-color: #03ff9e;
+            border-color: #03ff9e;
+            color: #2f2f2f;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .btn-success:hover {
+            background-color: #00e08f;
+            border-color: #00e08f;
+        }
+        .alert-danger {
+            background-color: #dc3545;
+            color: #fff;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>Iniciar Sesión</h1>
+
+        <% if (message) { %>
+            <div class="alert alert-danger" role="alert">
+                <%= message %>
+            </div>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div class="mb-3">
+                <label for="username" class="form-label">Usuario</label>
+                <input type="text" class="form-control" id="username" name="username" required>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Acceder</button>
+        </form>
+        
+        <p class="mt-4 text-center text-white-50 small">
+            Usuario por defecto: <strong>admin</strong> | Contraseña por defecto: <strong>password123</strong>
+        </p>
+    </div>
+</body>
+</html>

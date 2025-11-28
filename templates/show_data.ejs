@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos de <%= table_name %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="/static/colores.css"> 
+    <style>
+        body { background-color: #2f2f2f; color: #fff; }
+        .container-fluid { max-width: 90%; padding-top: 20px; }
+        h1 { color: #03ff9e; font-weight: bold; }
+        .table-dark { --bs-table-bg: #3f3f3f; --bs-table-border-color: #555; }
+        .table-hover > tbody > tr:hover > * { --bs-table-accent-bg: #4f4f4f; }
+        .btn-table { margin: 2px; }
+        .profile-thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; border: 1px solid #00b4d8; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <a href="/databases/<%= db_id %>" class="btn btn-secondary btn-sm mb-3">← Volver a Tablas</a>
+        <h1 class="mb-4">Datos de la Tabla: <%= table_name %></h1>
+        
+        <a href="/databases/<%= db_id %>/<%= collection_name %>/add" class="btn btn-primary">
+            Agregar Nuevo Registro
+        </a>
+
+        <% if (records && records.length > 0) { 
+            // Determinar el índice de la columna 'photo_filename'
+            const photoIndex = columns.indexOf('photo_filename');
+        %>
+            <div class="table-responsive">
+                <table class="table table-dark table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <% columns.forEach(function(column) { %>
+                                <th><%= column.charAt(0).toUpperCase() + column.slice(1) %></th>
+                            <% }); %>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% records.forEach(function(record) { 
+                            const recordId = record[0]; // El ID (24 caracteres) está siempre en la primera posición
+                        %>
+                            <tr>
+                                <% record.forEach(function(value, index) { %>
+                                    <td>
+                                        <% 
+                                            // Si es la columna 'photo_filename' y tiene un valor, mostramos la imagen
+                                            if (index === photoIndex && value) { 
+                                        %>
+                                            <img src="/static/uploads/<%= value %>" alt="Foto" class="profile-thumb">
+                                        <% 
+                                            // Si es la columna 'photo_filename' pero está vacía
+                                            } else if (index === photoIndex && !value) {
+                                        %>
+                                            (Sin Foto)
+                                        <% 
+                                            // Si es cualquier otra columna
+                                            } else { 
+                                        %>
+                                            <%= value %>
+                                        <% } %>
+                                    </td>
+                                <% }); %>
+
+                                <td>
+                                    <a href="/databases/<%= db_id %>/<%= collection_name %>/edit_data/<%= recordId %>" class="btn btn-warning btn-sm btn-table">Editar</a>
+                                    
+                                    <form action="/databases/<%= db_id %>/<%= collection_name %>/delete_data/<%= recordId %>" method="POST" style="display:inline;" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este registro? Esto también eliminará el archivo físico asociado.');">
+                                        <button type="submit" class="btn btn-danger btn-sm btn-table">Borrar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <div class="alert alert-info">
+                No hay registros en esta tabla/colección.
+            </div>
+        <% } %>
+    </div>
+
+    <%- include('footer.ejs') %>
+</body>
+</html>
